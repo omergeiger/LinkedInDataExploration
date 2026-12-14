@@ -1,0 +1,13 @@
+# The app is local only (CLAUDE.md, "Streamlit app"): served on this machine,
+# no usage statistics sent, never deployed. run.sh passes the same settings
+# on the command line too.
+[server]
+address = "127.0.0.1"
+headless = true
+
+[browser]
+serverAddress = "localhost"
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

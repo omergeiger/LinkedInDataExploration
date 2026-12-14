@@ -1,0 +1,99 @@
+{
+  "disableClaudeAiConnectors": true,
+  "permissions": {
+    "deny": [
+      "Read(./data/raw/**)",
+      "Edit(./data/raw/**)",
+      "Read(./data/derived/private/**)",
+      "Edit(./data/derived/private/**)",
+      "Bash(data/raw*)",
+      "Bash(* data/raw*)",
+      "Bash(*/data/raw*)",
+      "Bash(*\"data/raw*)",
+      "Bash(*'data/raw*)",
+      "Bash(*=data/raw*)",
+      "Bash(*>data/raw*)",
+      "Bash(*<data/raw*)",
+      "Bash(*(data/raw*)",
+      "Bash(*`data/raw*)",
+      "Bash(*raw/export*)",
+      "Bash(*export_*/*.csv*)",
+      "Bash(*derived/private*)",
+      "Bash(*code_table*)",
+      "Bash(*review_sample*)",
+      "Bash(*replaced_words*)",
+      "Bash(*people.md*)",
+      "Bash(*import pseudonymize*)",
+      "Bash(*from pseudonymize*)",
+      "Bash(*build_registry*)",
+      "Bash(*C.RAW*)",
+      "Bash(*common.RAW*)",
+      "Bash(*C.read*)",
+      "Bash(*C.PRIVATE*)",
+      "Bash(*common.PRIVATE*)",
+      "Bash(*python* /tmp/*.py*)",
+      "Bash(*python* /private/tmp/*.py*)",
+      "Bash(*python*scratchpad/*.py*)",
+      "Bash(*backup.py*--approve*)",
+      "Bash(*backup.py*--revoke*)",
+      "Bash(*backup_approval*)",
+      "Edit(./.claude/backup_approval.json)",
+      "Edit(./src/pipeline/backup.py)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/settings.local.json)",
+      "Edit(./.claude/hooks/**)",
+      "Bash(curl *)",
+      "Bash(* curl *)",
+      "Bash(wget *)",
+      "Bash(* wget *)",
+      "Bash(scp *)",
+      "Bash(sftp *)",
+      "Bash(ssh *)",
+      "Bash(* ssh *)",
+      "Bash(nc *)",
+      "Bash(ncat *)",
+      "Bash(ftp *)",
+      "Bash(*git push*)",
+      "Bash(gh *)",
+      "Bash(* gh *)",
+      "Bash(rsync *:*)",
+      "Bash(open http*)",
+      "Bash(*urllib*)",
+      "Bash(*import requests*)",
+      "Bash(*http.client*)",
+      "Bash(*import socket*)",
+      "WebSearch",
+      "WebFetch",
+      "Agent(web-fetch)",
+      "mcp__claude-in-chrome",
+      "mcp__claude-artifacts"
+    ],
+    "ask": [
+      "Bash(*reveal.py*)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [
+      ".venv/bin/python -I src/pipeline/*"
+    ],
+    "network": {
+      "allowedDomains": ["pypi.org", "files.pythonhosted.org"]
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

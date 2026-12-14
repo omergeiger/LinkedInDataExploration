@@ -1,0 +1,31 @@
+# The LinkedIn export holds other people's personal data. Never commit it.
+# Only the empty drop folder for the export is tracked.
+data/*
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+inbox/
+*.csv
+*.zip
+*.xlsx
+*.json
+!.claude/settings.json
+.venv/
+__pycache__/
+.DS_Store
+.idea/
+
+# Personal backup config: now data/owner/backup.toml (ignored with data/). Its old
+# place at the repo root stays ignored, in case a copy is left there.
+/backup.toml
+
+# Staging area for changes to locked files, only while one waits (may hold personal paths)
+review/
+
+# The mock account (invented data) ships with the repo: its owner files and zip are tracked.
+# Keep this after *.zip above. The output of ./run.sh --mock stays local.
+data_mock/*
+!data_mock/owner/
+!data_mock/raw/
+data_mock/raw/*
+!data_mock/raw/Complete_LinkedInDataExport_01-15-2027.zip

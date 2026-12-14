@@ -1,0 +1,13 @@
+# The mock owner's backup config, and the example for yours: copy it to
+# data/owner/backup.toml (gitignored, beside your context.md) and edit it.
+# Mock runs never back up, so this file is never used. See src/pipeline/backup.py.
+[backup]
+enabled = false                # true to allow backups at all
+# The backup folder, outside the repo. ~ and a * in the folders above the last
+# one are expanded; the * must match exactly one folder. Only the last folder
+# is created if missing. A cloud sync folder (e.g. under ~/Library/CloudStorage/
+# on macOS) works; keep the backup folder private.
+destination = "~/path/to/your/backup/data/"
+source = "data/"               # relative to the repo
+mirror = false                 # true: also delete at the destination what is gone locally
+exclude = []                   # rsync patterns, e.g. ["*.zip"]
