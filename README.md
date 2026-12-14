@@ -3,6 +3,8 @@
 See what's in your LinkedIn data archive: your network, activity, messages
 and job search, on your own machine. Works for any account.
 
+**Status:** working tool.
+
 **Your data stays with you:**
 
 - **Plain scripts, no AI.** Everything the tool does is ordinary,
@@ -52,8 +54,9 @@ put in `data/raw/`, or a real export in `data_mock/raw/`.
    usually within a day; the download link expires after 72 hours.
    LinkedIn may send a smaller "Basic" archive first: wait for the
    "Complete" one.
-   **Do it before 2026-12-20** if you can: exports from that date on no
-   longer include your connections' company, title and email.
+   Exports made before 2026-12-20 include your connections' company,
+   title and email; exports from that date on don't, so keep an older
+   one if you have it.
 2. **Put the zip in `data/raw/`** in this folder, as downloaded. No need to
    unzip it (if your browser already did, put the folder there instead).
 3. **Run `./run.sh`** in a terminal, in this folder. The first run sets up
@@ -304,6 +307,11 @@ so back it up outside the repo:
 
 Project context and decisions: `CLAUDE.md`; your own context:
 `data/owner/context.md` (see [Working with Claude Code](#working-with-claude-code)).
+
+## About
+
+Built by [Omer Geiger](https://omergeiger.com) with Claude Code. More
+projects and writing on [omergeiger.com](https://omergeiger.com).
 
 ## License
 
